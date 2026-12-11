@@ -64,7 +64,7 @@ class Check_Email_Multisite {
 		add_menu_page(
 			esc_html__('Check & Log Email', 'check-email'),
 			esc_html__('Check & Log Email', 'check-email'),
-			'manage_check_email',
+			'manage_network_options',
 			'check-mail-global-settings',
 			[$this, 'render_page'],
 			'dashicons-email-alt',
@@ -411,6 +411,10 @@ You need to copy this URL into "Authentication > Redirect URIs" web field for yo
 
 
 	public function ck_mail_network_enqueue_scripts() {
+		if ( ! is_network_admin() || ! current_user_can( 'manage_network_options' ) ) {
+			return;
+		}
+
 		$check_email      = wpchill_check_email();
 		$plugin_dir_url = plugin_dir_url($check_email->get_plugin_file());
 		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
@@ -425,7 +429,7 @@ You need to copy this URL into "Authentication > Redirect URIs" web field for yo
 		wp_localize_script('ck-network-admin-js', 'network_admin_setting', array(
 			// 'ajaxUrl' => network_admin_url( 'admin-ajax.php' ),
 			'ajaxUrl' =>	admin_url('admin-ajax.php'),
-			'nonce'   => wp_create_nonce('ck_mail_ajax_check_nonce'),
+			'nonce'   => wp_create_nonce('ck_mail_network_settings_nonce'),
 		));
 		wp_enqueue_script( 'ck-network-admin-js' );
 	}

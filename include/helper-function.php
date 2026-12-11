@@ -554,10 +554,10 @@ function ck_mail_local_file_get_contents($file_path){
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function ck_mail_update_network_settings() {
     // Check nonce
-    check_ajax_referer( 'ck_mail_ajax_check_nonce', 'nonce' );
+    check_ajax_referer( 'ck_mail_network_settings_nonce', 'nonce' );
 
     // Check if user is allowed to manage network options
-    if ( ! current_user_can( 'manage_check_email' ) ) {
+    if ( ! is_multisite() || ! current_user_can( 'manage_network_options' ) ) {
         wp_send_json_error(esc_html__('Unauthorized user', 'check-email') );
         return;
     }
